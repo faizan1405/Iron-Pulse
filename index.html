@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONPULSE — Forge Your Strongest Self</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========== SVG SPRITE ========== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-dumbbell" viewBox="0 0 200 60">
+        <rect x="0" y="14" width="36" height="32" rx="4"/>
+        <rect x="38" y="20" width="10" height="20" rx="2"/>
+        <rect x="48" y="26" width="104" height="8" rx="2"/>
+        <rect x="152" y="20" width="10" height="20" rx="2"/>
+        <rect x="164" y="14" width="36" height="32" rx="4"/>
+      </symbol>
+      <symbol id="i-plate" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="50" cy="50" r="10"/>
+      </symbol>
+      <symbol id="i-kettlebell" viewBox="0 0 100 110">
+        <path d="M36 22 Q36 6 50 6 Q64 6 64 22 L64 28 Q66 30 68 34 Q88 42 88 70 Q88 102 50 102 Q12 102 12 70 Q12 42 32 34 Q34 30 36 28 Z"/>
+        <rect x="34" y="22" width="32" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="i-barbell" viewBox="0 0 280 60">
+        <rect x="0" y="16" width="22" height="28" rx="3"/>
+        <rect x="22" y="22" width="16" height="16" rx="2"/>
+        <rect x="38" y="20" width="14" height="20" rx="2"/>
+        <rect x="52" y="26" width="176" height="8" rx="2"/>
+        <rect x="228" y="20" width="14" height="20" rx="2"/>
+        <rect x="242" y="22" width="16" height="16" rx="2"/>
+        <rect x="258" y="16" width="22" height="28" rx="3"/>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v16m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ========== ANIMATED BG LAYERS ========== -->
+  <div class="bg-layers" aria-hidden="true">
+    <div class="aurora">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+    </div>
+    <div class="grid-bg"></div>
+    <canvas id="particles"></canvas>
+    <div class="noise"></div>
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <!-- ========== TOP SCROLL PROGRESS BAR ========== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ========== SIDE SCROLL TRACKER (dumbbell rail) ========== -->
+  <aside class="scroll-tracker" id="scrollTracker" aria-hidden="true">
+    <div class="tracker-label" id="trackerSection">HERO</div>
+    <div class="tracker-rail">
+      <div class="tracker-fill" id="trackerFill"></div>
+      <div class="tracker-thumb" id="trackerThumb">
+        <svg class="tracker-dumbbell" viewBox="0 0 200 60"><use href="#i-dumbbell"/></svg>
+      </div>
+    </div>
+    <div class="tracker-pct" id="trackerPct">0%</div>
+    <svg class="tracker-arrow" id="trackerArrow" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg>
+  </aside>
+
+  <!-- ========== PARALLAX FLOATING GYM OBJECTS ========== -->
+  <div class="parallax-layer" aria-hidden="true">
+    <div class="float-icon" data-speed="-0.18" data-rotate="0.05" style="top: 120vh; left: 4%;  --size: 90px;  color: #ff2e63;">
+      <svg viewBox="0 0 200 60"><use href="#i-dumbbell"/></svg>
+    </div>
+    <div class="float-icon" data-speed="-0.32" data-rotate="-0.08" style="top: 170vh; right: 6%; --size: 110px; color: #08d9d6;">
+      <svg viewBox="0 0 100 100"><use href="#i-plate"/></svg>
+    </div>
+    <div class="float-icon" data-speed="-0.22" data-rotate="0.04" style="top: 240vh; left: 8%;  --size: 95px;  color: #ffd60a;">
+      <svg viewBox="0 0 100 110"><use href="#i-kettlebell"/></svg>
+    </div>
+    <div class="float-icon" data-speed="-0.4"  data-rotate="-0.12" style="top: 310vh; right: 4%; --size: 130px; color: #6a5af9;">
+      <svg viewBox="0 0 100 100"><use href="#i-plate"/></svg>
+    </div>
+    <div class="float-icon" data-speed="-0.25" data-rotate="0.07" style="top: 390vh; left: 6%;  --size: 160px; color: #ff2e63;">
+      <svg viewBox="0 0 280 60"><use href="#i-barbell"/></svg>
+    </div>
+    <div class="float-icon" data-speed="-0.35" data-rotate="-0.06" style="top: 470vh; right: 8%; --size: 95px;  color: #08d9d6;">
+      <svg viewBox="0 0 100 110"><use href="#i-kettlebell"/></svg>
+    </div>
+  </div>
+
+  <!-- ========== NAV ========== -->
+  <nav class="nav">
+    <a href="#home" class="logo">
+      <span class="logo-mark">⚡</span>
+      <span>IRON<span class="accent">PULSE</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#pricing" class="btn btn-primary nav-cta">Join Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="hero" data-section="HERO">
+
+    <!-- Section FX: pulse rings + energy streaks -->
+    <div class="section-fx hero-fx" aria-hidden="true">
+      <div class="pulse-rings"><span></span><span></span><span></span></div>
+      <div class="energy-streaks">
+        <span class="streak s1"></span>
+        <span class="streak s2"></span>
+        <span class="streak s3"></span>
+      </div>
+    </div>
+
+    <!-- Big rotating dumbbell behind hero -->
+    <div class="hero-dumbbell" id="heroDumbbell" aria-hidden="true">
+      <svg viewBox="0 0 200 60"><use href="#i-dumbbell"/></svg>
+    </div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="badge reveal">
+        <span class="pulse-dot"></span>
+        Open 24/7 · 12 Locations
+      </div>
+      <h1 class="reveal">
+        <span class="h-line">FORGE YOUR</span>
+        <span class="h-line"><span class="gradient-text">STRONGEST</span></span>
+        <span class="h-line">SELF.</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Train smarter, lift heavier, recover faster. World-class coaches, cutting-edge equipment, and a community that pushes you past every limit.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#pricing" class="btn btn-primary">
+          Start 7-Day Free Trial
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#programs" class="btn btn-ghost">Explore Programs</a>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <div class="stat-num" data-target="25000">0</div>
+          <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="120">0</div>
+          <div class="stat-label">Expert Trainers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="48">0</div>
+          <div class="stat-label">Weekly Classes</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#programs" class="scroll-hint" aria-label="Scroll down">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </a>
+  </section>
+
+  <!-- ========== MARQUEE ========== -->
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>STRENGTH ✦</span><span>ENDURANCE ✦</span><span>POWER ✦</span><span>DISCIPLINE ✦</span><span>MINDSET ✦</span>
+      <span>STRENGTH ✦</span><span>ENDURANCE ✦</span><span>POWER ✦</span><span>DISCIPLINE ✦</span><span>MINDSET ✦</span>
+      <span>STRENGTH ✦</span><span>ENDURANCE ✦</span><span>POWER ✦</span><span>DISCIPLINE ✦</span><span>MINDSET ✦</span>
+    </div>
+  </div>
+
+  <!-- ========== PROGRAMS ========== -->
+  <section id="programs" class="section" data-section="PROGRAMS">
+    <div class="section-fx programs-fx" aria-hidden="true">
+      <div class="scan-line"></div>
+      <div class="diag-glow"></div>
+    </div>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">⚡ OUR PROGRAMS</span>
+        <h2>Training built for <span class="gradient-text">real results</span></h2>
+        <p>From explosive strength to fat-shredding HIIT — pick a program designed by elite coaches and proven by thousands of members.</p>
+      </div>
+
+      <div class="programs-grid">
+        <article class="program-card reveal reveal-up" style="--i:0" data-tilt>
+          <div class="card-glow"></div>
+          <div class="program-icon">🏋️</div>
+          <h3>Powerlifting</h3>
+          <p>Master the big three. Build raw strength with periodized programming and 1-on-1 form coaching.</p>
+          <ul class="program-meta">
+            <li>4–6 sessions / week</li>
+            <li>Intermediate–Advanced</li>
+          </ul>
+          <a href="#contact" class="card-link">Learn more →</a>
+        </article>
+
+        <article class="program-card reveal reveal-up" style="--i:1" data-tilt>
+          <div class="card-glow"></div>
+          <div class="program-icon">🔥</div>
+          <h3>HIIT Inferno</h3>
+          <p>45-minute high-intensity sessions that torch fat, sharpen conditioning, and push your VO₂ max to the ceiling.</p>
+          <ul class="program-meta">
+            <li>3–5 sessions / week</li>
+            <li>All levels</li>
+          </ul>
+          <a href="#contact" class="card-link">Learn more →</a>
+        </article>
+
+        <article class="program-card featured reveal reveal-up" style="--i:2" data-tilt>
+          <div class="card-glow"></div>
+          <div class="ribbon">MOST POPULAR</div>
+          <div class="program-icon">💪</div>
+          <h3>Hypertrophy Pro</h3>
+          <p>Build serious muscle with science-backed split routines, progressive overload tracking, and nutrition guidance.</p>
+          <ul class="program-meta">
+            <li>5 sessions / week</li>
+            <li>Beginner–Advanced</li>
+          </ul>
+          <a href="#contact" class="card-link">Learn more →</a>
+        </article>
+
+        <article class="program-card reveal reveal-up" style="--i:3" data-tilt>
+          <div class="card-glow"></div>
+          <div class="program-icon">🥊</div>
+          <h3>Combat Conditioning</h3>
+          <p>Boxing, kickboxing & MMA-style drills that build explosive power, agility, and unshakeable mental toughness.</p>
+          <ul class="program-meta">
+            <li>3–4 sessions / week</li>
+            <li>All levels</li>
+          </ul>
+          <a href="#contact" class="card-link">Learn more →</a>
+        </article>
+
+        <article class="program-card reveal reveal-up" style="--i:4" data-tilt>
+          <div class="card-glow"></div>
+          <div class="program-icon">🧘</div>
+          <h3>Mobility & Recovery</h3>
+          <p>Yoga, stretching, and recovery protocols that keep you injury-free and performing at your absolute peak.</p>
+          <ul class="program-meta">
+            <li>2–3 sessions / week</li>
+            <li>All levels</li>
+          </ul>
+          <a href="#contact" class="card-link">Learn more →</a>
+        </article>
+
+        <article class="program-card reveal reveal-up" style="--i:5" data-tilt>
+          <div class="card-glow"></div>
+          <div class="program-icon">🏃</div>
+          <h3>Endurance Lab</h3>
+          <p>Run faster, ride longer, swim stronger. Custom cardio programming with lactate-threshold testing.</p>
+          <ul class="program-meta">
+            <li>4–6 sessions / week</li>
+            <li>Intermediate–Advanced</li>
+          </ul>
+          <a href="#contact" class="card-link">Learn more →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HEARTBEAT DIVIDER ========== -->
+  <div class="heartbeat-divider reveal" aria-hidden="true">
+    <svg class="heartbeat-svg" id="heartbeat1" viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hbGrad1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#ff2e63"/>
+          <stop offset="50%"  stop-color="#ffd60a"/>
+          <stop offset="100%" stop-color="#08d9d6"/>
+        </linearGradient>
+      </defs>
+      <path class="hb-path"
+            d="M0 40 L340 40 L380 40 L405 12 L430 68 L455 18 L480 58 L505 40 L860 40 L890 40 L905 26 L920 54 L935 40 L1200 40"
+            fill="none" stroke="url(#hbGrad1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- ========== JOURNEY / PROGRESS BARS ========== -->
+  <section id="journey" class="section journey" data-section="JOURNEY">
+    <div class="section-fx journey-fx" aria-hidden="true">
+      <svg class="hb-scroll" viewBox="0 0 2400 100" preserveAspectRatio="none">
+        <path d="M0 50 L600 50 L640 50 L660 18 L685 82 L710 22 L735 78 L760 50 L1200 50 L1240 50 L1260 18 L1285 82 L1310 22 L1335 78 L1360 50 L1800 50 L1840 50 L1860 18 L1885 82 L1910 22 L1935 78 L1960 50 L2400 50"
+              fill="none" stroke="rgba(255,46,99,0.18)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">⚡ YOUR JOURNEY</span>
+        <h2>From day one to <span class="gradient-text">unstoppable.</span></h2>
+        <p>Members hit measurable progress in weeks, not years. Here's what the average member achieves in their first 90 days.</p>
+      </div>
+
+      <div class="journey-grid">
+
+        <div class="progress-row reveal reveal-left" style="--i:0" data-pct="92">
+          <div class="progress-meta">
+            <span class="progress-icon">🏋️</span>
+            <span class="progress-label">Strength Gain</span>
+            <span class="progress-value"><span class="pv-num" data-target="92">0</span>%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+        <div class="progress-row reveal reveal-left" style="--i:1" data-pct="84">
+          <div class="progress-meta">
+            <span class="progress-icon">🔥</span>
+            <span class="progress-label">Fat Loss Drive</span>
+            <span class="progress-value"><span class="pv-num" data-target="84">0</span>%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+        <div class="progress-row reveal reveal-left" style="--i:2" data-pct="88">
+          <div class="progress-meta">
+            <span class="progress-icon">🫀</span>
+            <span class="progress-label">Cardio Capacity</span>
+            <span class="progress-value"><span class="pv-num" data-target="88">0</span>%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+        <div class="progress-row reveal reveal-left" style="--i:3" data-pct="96">
+          <div class="progress-meta">
+            <span class="progress-icon">🧠</span>
+            <span class="progress-label">Discipline Built</span>
+            <span class="progress-value"><span class="pv-num" data-target="96">0</span>%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRAINERS ========== -->
+  <section id="trainers" class="section" data-section="TRAINERS">
+    <div class="section-fx trainers-fx" aria-hidden="true">
+      <div class="spot-beam"></div>
+    </div>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">⚡ MEET THE COACHES</span>
+        <h2>Trained by the <span class="gradient-text">best in the game</span></h2>
+        <p>Our coaches have decades of combined experience training elite athletes, Olympic medalists, and everyday warriors.</p>
+      </div>
+
+      <div class="trainers-grid">
+        <div class="trainer reveal reveal-left" style="--i:0">
+          <div class="trainer-img" style="background: linear-gradient(135deg, #ff2e63, #08d9d6);">
+            <span class="trainer-initial">M</span>
+          </div>
+          <div class="trainer-info">
+            <h3>Marcus Cole</h3>
+            <p class="trainer-role">Head Strength Coach</p>
+            <p class="trainer-bio">15+ yrs · Former national-level powerlifter · Certified CSCS</p>
+          </div>
+        </div>
+
+        <div class="trainer reveal reveal-right" style="--i:1">
+          <div class="trainer-img" style="background: linear-gradient(135deg, #fa8bff, #2bd2ff);">
+            <span class="trainer-initial">S</span>
+          </div>
+          <div class="trainer-info">
+            <h3>Sofia Reyes</h3>
+            <p class="trainer-role">HIIT & Conditioning Lead</p>
+            <p class="trainer-bio">10 yrs · Ex-CrossFit Regionals athlete · Precision Nutrition L2</p>
+          </div>
+        </div>
+
+        <div class="trainer reveal reveal-left" style="--i:2">
+          <div class="trainer-img" style="background: linear-gradient(135deg, #f7971e, #ffd200);">
+            <span class="trainer-initial">D</span>
+          </div>
+          <div class="trainer-info">
+            <h3>Devon Walker</h3>
+            <p class="trainer-role">Combat Sports Coach</p>
+            <p class="trainer-bio">12 yrs · Pro boxing background · USA Boxing certified</p>
+          </div>
+        </div>
+
+        <div class="trainer reveal reveal-right" style="--i:3">
+          <div class="trainer-img" style="background: linear-gradient(135deg, #00f5a0, #00d9f5);">
+            <span class="trainer-initial">A</span>
+          </div>
+          <div class="trainer-info">
+            <h3>Aria Tanaka</h3>
+            <p class="trainer-role">Mobility & Recovery</p>
+            <p class="trainer-bio">8 yrs · Physiotherapy MSc · 500-hr RYT yoga</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HEARTBEAT DIVIDER 2 ========== -->
+  <div class="heartbeat-divider reveal" aria-hidden="true">
+    <svg class="heartbeat-svg" id="heartbeat2" viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <path class="hb-path"
+            d="M0 40 L260 40 L300 40 L325 16 L350 64 L375 22 L400 58 L425 40 L780 40 L820 40 L835 28 L850 52 L865 40 L1200 40"
+            fill="none" stroke="url(#hbGrad1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- ========== PRICING ========== -->
+  <section id="pricing" class="section" data-section="PRICING">
+    <div class="section-fx pricing-fx" aria-hidden="true">
+      <div class="pricing-orb pricing-orb-1"></div>
+      <div class="pricing-orb pricing-orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">⚡ MEMBERSHIPS</span>
+        <h2>Pick the plan that <span class="gradient-text">moves you</span></h2>
+        <p>No hidden fees. Cancel anytime. First 7 days are on us.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal reveal-pop" style="--i:0">
+          <div class="card-glow"></div>
+          <h3>Starter</h3>
+          <div class="price"><span class="currency">$</span>29<span class="period">/mo</span></div>
+          <p class="price-tag">Perfect for beginners</p>
+          <ul>
+            <li>✓ Full gym access</li>
+            <li>✓ 2 group classes / week</li>
+            <li>✓ Locker room & sauna</li>
+            <li>✓ Mobile workout tracker</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost full">Choose Starter</a>
+        </div>
+
+        <div class="price-card highlighted reveal reveal-pop" style="--i:1">
+          <div class="card-glow"></div>
+          <div class="ribbon">BEST VALUE</div>
+          <h3>Athlete</h3>
+          <div class="price"><span class="currency">$</span>59<span class="period">/mo</span></div>
+          <p class="price-tag">Most members pick this</p>
+          <ul>
+            <li>✓ Everything in Starter</li>
+            <li>✓ Unlimited group classes</li>
+            <li>✓ 2 personal training sessions</li>
+            <li>✓ Recovery zone access</li>
+            <li>✓ Custom nutrition plan</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary full">Choose Athlete</a>
+        </div>
+
+        <div class="price-card reveal reveal-pop" style="--i:2">
+          <div class="card-glow"></div>
+          <h3>Elite</h3>
+          <div class="price"><span class="currency">$</span>119<span class="period">/mo</span></div>
+          <p class="price-tag">Maximum results</p>
+          <ul>
+            <li>✓ Everything in Athlete</li>
+            <li>✓ Unlimited 1-on-1 training</li>
+            <li>✓ InBody composition scans</li>
+            <li>✓ Performance physio sessions</li>
+            <li>✓ Priority class booking</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost full">Choose Elite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section" data-section="STORIES">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">⚡ MEMBER STORIES</span>
+        <h2>Real people. <span class="gradient-text">Real transformations.</span></h2>
+      </div>
+
+      <div class="testimonials">
+        <blockquote class="testimonial reveal reveal-up" style="--i:0">
+          <p>"Lost 32 lbs in 6 months. The coaches actually care — they texted me on rest days to check in. Never felt anything like it."</p>
+          <footer>
+            <strong>Jordan M.</strong>
+            <span>Member · 1.5 years</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial reveal reveal-up" style="--i:1">
+          <p>"Added 90 lbs to my deadlift in a year. The programming is dialed and the atmosphere is electric. This place changed my life."</p>
+          <footer>
+            <strong>Priya K.</strong>
+            <span>Member · 2 years</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial reveal reveal-up" style="--i:2">
+          <p>"I'm 54 and in the best shape of my life. The mobility classes saved my back. Wish I'd joined ten years ago."</p>
+          <footer>
+            <strong>Daniel R.</strong>
+            <span>Member · 3 years</span>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT / CTA ========== -->
+  <section id="contact" class="section" data-section="JOIN">
+    <div class="container">
+      <div class="cta-card reveal reveal-pop">
+        <div class="card-glow"></div>
+
+        <!-- CTA conic burst -->
+        <div class="cta-conic" aria-hidden="true"></div>
+
+        <!-- Floating CTA dumbbell -->
+        <svg class="cta-dumbbell" id="ctaDumbbell" viewBox="0 0 200 60" aria-hidden="true">
+          <use href="#i-dumbbell"/>
+        </svg>
+
+        <div class="cta-content">
+          <span class="eyebrow">⚡ READY?</span>
+          <h2>Your first session is <span class="gradient-text">on us.</span></h2>
+          <p>Join 25,000+ members who chose to stop waiting and start training. Drop your details — we'll set up your free trial.</p>
+        </div>
+        <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ See you at the gym!'; this.querySelector('button').disabled=true;">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Email address" required />
+          <button class="btn btn-primary full" type="submit">Claim Free Trial</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo">
+          <span class="logo-mark">⚡</span>
+          <span>IRON<span class="accent">PULSE</span></span>
+        </a>
+        <p class="footer-tag">Forge your strongest self.</p>
+      </div>
+      <div>
+        <h4>Train</h4>
+        <a href="#programs">Programs</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#pricing">Memberships</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <a href="#">1421 Pulse Ave, Brooklyn NY</a>
+        <a href="#">Open 24/7 · 12 Locations</a>
+        <a href="#">hello@ironpulse.gym</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 IRONPULSE. All rights reserved.</span>
+      <span>Built with discipline 💪</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
